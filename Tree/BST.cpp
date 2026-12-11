@@ -70,23 +70,22 @@ int BSTmax(node *t){
 
 /*********************************************************************/
 
-int BSTSuccessor(node *t,node *p){
-    int q=BSTmin(p->right);
+node *BSTSuccessor(node *t,node *p){
     if(p->right!=NULL){
+        node *q=newNode(BSTmin(p->right));
         return q;
     }
     else{
-        q=p->father;
+        node *q=p->father;
         while (q!=NULL && q->right==p){
             p=q;
             q=q->father;
         } 
+        return q;
     }
-    return q;
+    
 
 }
-
-/*********************************************************************/
 
 int main(){
     node*p=newNode(100);
