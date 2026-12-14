@@ -38,7 +38,7 @@ void PostOrder(node* t){
 
 /*****************************************************************/
 
-node* newNode(int t){
+node* newNode(char t){
     node *p=new node;
     p->data=t;
     p->left=NULL;
@@ -85,54 +85,92 @@ int sumOfNodes(node *t){
 
 /*****************************************************************/
  
-int isStrictly(node *t){
+bool isStrictly(node *t){
     if(t==NULL){
-        return 1;
+        return true;
     }
     if((t->left==NULL && t->right!=NULL) || (t->left!=NULL && t->right==NULL)){
-        return 0;
+        return false;
     }
     return isStrictly(t->left) && isStrictly(t->right);
 }
 
 /*****************************************************************/
 
-int isComplete(node *t){
+int countNodes(node *t){
+    if(t==NULL){
+        return 0;
+    }
+    else{
+        return 1+countNodes(t->left)+countNodes(t->right);
+    }
+}
 
+/*****************************************************************/
+
+int height(node *t){
+    if(t==NULL){
+        return 0;
+    }
+    else{
+        int l=height(t->left);
+        int r=height(t->right);
+        if(l>r){
+            return l+1;
+        }
+        else{
+            return r+1;
+        }
+    }
+}
+
+/*****************************************************************/
+
+bool isComplete(node *t){
+    int n=countNodes(t);
+    int h=height(t);
+    if(n==(1<<h)-1){
+        return true;
+    }
+    else{
+        return false;
+    }
     
 }
 
 /*****************************************************************/
 
 int main() {
-//     node *root=newNode('c');
-//     root->left=newNode('x');
-//     root->left->left=newNode('t');
-//     root->right=newNode('y');
-//     root->right->right=newNode('n');
-//     root->right->left=newNode('m');
-//     cout<<"InOrder Traversal => ";
-//     InOrder(root);
-//     cout<<endl<<"PostOrder Traversal => ";
-//     PostOrder(root);
-//     cout<<endl<<"PreOrdered Traversal => ";
-//     PreOrder(root);
-//     return 0;
+    node *root=newNode('c');
+    root->left=newNode('x');
+    root->left->left=newNode('t');
+    root->right=newNode('y');
+    root->right->right=newNode('n');
+    root->right->left=newNode('m');
+    cout<<"InOrder Traversal => ";
+    InOrder(root);
+    cout<<endl<<"PostOrder Traversal => ";
+    PostOrder(root);
+    cout<<endl<<"PreOrdered Traversal => ";
+    PreOrder(root);
+    cout<<endl<<"Is Strictly? => "<<isStrictly(root)<<endl;
+    cout<<"Is Complete? => "<<isComplete(root)<<endl;
+    return 0;
      
 
-       int x;
-       cout<<"Input the data of root node : ";
-       cin>>x;
-       node *root=newNode(x);
-       createTree(root);
-       cout<<endl;
-       cout<<"InOrder Traversal => ";
-       InOrder(root);
-       cout<<endl<<"PostOrder Traversal => ";
-       PostOrder(root);
-       cout<<endl<<"PreOrdered Traversal => ";
-       PreOrder(root);
+    //    int x;
+    //    cout<<"Input the data of root node : ";
+    //    cin>>x;
+    //    node *root=newNode(x);
+    //    createTree(root);
+    //    cout<<endl;
+    //    cout<<"InOrder Traversal => ";
+    //    InOrder(root);
+    //    cout<<endl<<"PostOrder Traversal => ";
+    //    PostOrder(root);
+    //    cout<<endl<<"PreOrdered Traversal => ";
+    //    PreOrder(root);
 
-       cout<<endl<<"Sum of all nodes => ";
-       cout<<sumOfNodes(root);
+    //    cout<<endl<<"Sum of all nodes => ";
+    //    cout<<sumOfNodes(root);
 }

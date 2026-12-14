@@ -70,9 +70,9 @@ int BSTmax(node *t){
 
 /*********************************************************************/
 
-node *BSTSuccessor(node *t,node *p){
+int BSTSuccessor(node *p){
     if(p->right!=NULL){
-        node *q=newNode(BSTmin(p->right));
+        int q=BSTmin(p->right);
         return q;
     }
     else{
@@ -81,11 +81,27 @@ node *BSTSuccessor(node *t,node *p){
             p=q;
             q=q->father;
         } 
-        return q;
+        return q->data;
     }
-    
-
 }
+
+/*********************************************************************/
+
+int BSTPredecessor(node *p) {
+    if (p->left != NULL) {
+        return BSTmax(p->left);
+    }
+    else {
+        node *q = p->father;
+        while (q != NULL && q->left == p) {
+            p = q;
+            q = q->father;
+        }
+        return q->data;
+    }
+}
+
+/*********************************************************************/
 
 int main(){
     node*p=newNode(100);
@@ -97,8 +113,11 @@ int main(){
     BSTInsertion(p,40);
     BSTInsertion(p,120);
     BSTInsertion(p,105);
+    cout<<"maximum is: "<<BSTmax(p)<<endl;
+    cout<<"minimum is: "<<BSTmin(p)<<endl;
+    cout<<"inorder traversal is: ";
     InOrder(p);
     cout<<endl;
-    cout<<"maximum is: "<<BSTmax(p)<<endl;
-    cout<<"minimum is: "<<BSTmin(p); 
+    cout<<"successor of 70 is: "<<BSTSuccessor(p->left->right->right)<<endl;
+    cout<<"predecessor of 70 is: "<<BSTPredecessor(p->left->right->right)<<endl;
 }
