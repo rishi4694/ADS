@@ -38,7 +38,7 @@ void PostOrder(node* t){
 
 /*****************************************************************/
 
-node* newNode(char t){
+node* newNode(int t){
     node *p=new node;
     p->data=t;
     p->left=NULL;
@@ -108,19 +108,62 @@ int countNodes(node *t){
 
 /*****************************************************************/
 
-int height(node *t){
+int countLeafNodes(node *t){
     if(t==NULL){
         return 0;
     }
+    else if(t->left==NULL && t->right==NULL){
+        return 1;
+    }
     else{
-        int l=height(t->left);
-        int r=height(t->right);
-        if(l>r){
-            return l+1;
-        }
-        else{
-            return r+1;
-        }
+        return countLeafNodes(t->left)+countLeafNodes(t->right);
+    }
+}
+
+/*****************************************************************/
+
+int c1(node *t){
+    if(t==NULL){
+        return 0;
+    }
+    else if(t->left==NULL && t->right==NULL){
+        return 0;
+    }
+    else if(t->left!=NULL && t->right!=NULL){
+        return c1(t->left)+c1(t->right);
+    }
+    else{
+        return 1+c1(t->left)+c1(t->right);
+    }
+}
+
+/*****************************************************************/
+
+int c2(node *t){
+    if(t==NULL){
+        return 0;
+    }
+    else if(t->left==NULL && t->right==NULL){
+        return 0;
+    }
+    else if(t->left!=NULL && t->right!=NULL){
+        return 1+c2(t->left)+c2(t->right);
+    }
+    else{
+        return c2(t->left)+c2(t->right);
+    }
+}
+
+/*****************************************************************/
+
+int height(node *t){
+    if(t==NULL){
+        return -1;
+    }
+    else{
+        int lh=height(t->left);
+        int rh=height(t->right);
+        return max(lh, rh)+1;
     }
 }
 
@@ -141,20 +184,37 @@ bool isComplete(node *t){
 /*****************************************************************/
 
 int main() {
-    node *root=newNode('c');
-    root->left=newNode('x');
-    root->left->left=newNode('t');
-    root->right=newNode('y');
-    root->right->right=newNode('n');
-    root->right->left=newNode('m');
+    node *root=newNode(8);
+    root->left=newNode(4);
+    root->left->left=newNode(2);
+    root->right=newNode(6);
+    root->right->right=newNode(3);
+    root->right->left=newNode(5);
+
     cout<<"InOrder Traversal => ";
     InOrder(root);
+
     cout<<endl<<"PostOrder Traversal => ";
     PostOrder(root);
+
     cout<<endl<<"PreOrdered Traversal => ";
     PreOrder(root);
+
     cout<<endl<<"Is Strictly? => "<<isStrictly(root)<<endl;
+
     cout<<"Is Complete? => "<<isComplete(root)<<endl;
+
+    cout<<"Count of Nodes => "<<countNodes(root)<<endl;
+
+    cout<<"Count of Leaf Nodes => "<<countLeafNodes(root)<<endl;
+
+    cout<<"Height of Tree => "<<height(root)<<endl;
+    
+    cout<<"Count of Nodes with 1 Child => "<<c1(root)<<endl;
+
+    cout<<"Count of Nodes with 2 Child => "<<c2(root)<<endl;
+
+    cout<<"Sum of all nodes => "<<sumOfNodes(root)<<endl;
     return 0;
      
 
